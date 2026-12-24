@@ -685,25 +685,30 @@ function learnShow(){
 function learnAsk(){
   if(!learn)return;clearTimeout(learn.t);const me=learn,w=SP[me.key];
   if(ear&&ear.on){me.t=setTimeout(learnAsk,1200);return} // Salar bol raha hai, beech mein na bolo
-  speak([[['بولو','बोलो'],.85],[w,.65]],()=>{if(learn!==me||me.busy)return;clearTimeout(me.t);if(me.rep++<2)me.t=setTimeout(learnAsk,9000)});
+  speak([[['بولو','बोलो'],.85],[w,.65]],()=>{if(learn!==me||me.busy)return;clearTimeout(me.t);me.t=setTimeout(me.rep++<1?learnAsk:learnSkip,7000)});
+}
+// khamoshi: button ke baghair agla lafz. 4 lafz tak koi na bole to ruk kar sunta rehta hai
+function learnSkip(){
+  const me=learn;if(!me||me.busy)return;if(ear&&ear.on){me.t=setTimeout(learnSkip,1200);return}
+  if(++me.quiet>=4)return;me.i++;learnShow();
 }
 function isWord(alts){const key=learn.key,b=BABY.filter(k=>k[0]==key);return alts.some(a=>{const ws=clean(a).split(' ');return lexeme(a)==key||(key=='car'&&lexeme(a)=='any')||b.some(k=>hit(ws,k[1])>=0)||ws.some(x=>x.length>1&&near(x,key,.5))})}
 function learnHeard(alts){
   const me=learn;if(!me||me.busy)return;
   if(alts.some(a=>hit(clean(a).split(' '),K.off)>=0))return learnEnd();
   const w=SP[me.key],ok=isWord(alts);
-  clearTimeout(me.t);me.tries++;heard((ok?'✅ ':'👂 ')+(alts[0]||'...'));
-  if(ok||me.tries>=3){
+  clearTimeout(me.t);me.tries++;me.quiet=0;heard((ok?'✅ ':'👂 ')+(alts[0]||'...'));
+  if(ok||!alts.length||me.tries>=2){
     me.busy=true;if(ok)me.stars++;$('ls').textContent='⭐'.repeat(Math.min(10,me.stars));show(me.key);B.dance=3;
     if(ok){fwT=1.5;say('Shabash Salar!')}else say('Bohat achhe!');
     speak([[pick(PRAISE),.95],[w,.7]],()=>{if(learn===me){me.i++;me.t=setTimeout(learnShow,1300)}});
-  }else{say('Shabash! '+w[2]+'!');speak([[['واہ!','वाह!'],.9],[w,.55]],()=>{if(learn===me&&!me.busy)me.t=setTimeout(learnAsk,8000)})}
+  }else{say('Shabash! '+w[2]+'!');speak([[['واہ!','वाह!'],.9],[w,.55]],()=>{if(learn===me&&!me.busy)me.t=setTimeout(learnAsk,5000)})}
 }
 function learnEnd(){if(!learn)return;clearTimeout(learn.t);learn=null;$('learn').hidden=true;$('learnB').classList.remove('on');speak([[PRAISE[0],.9]])}
 $('learnB').onclick=()=>{
   if(learn)return learnEnd();if(quiz)return;
   if(!$('colors').hidden)$('paint').click();
-  learn={i:0,stars:0};$('learn').hidden=false;$('learnB').classList.add('on');
+  learn={i:0,stars:0,quiet:0};$('learn').hidden=false;$('learnB').classList.add('on');
   const me=learn,go=()=>{if(learn!==me)return;if(!micOn)$('mic').click();learnShow()};
   micAsk().then(go,()=>{if(learn===me){learnShow();heard('🎤 Mic ki ijazat dein (Allow)')}});
 };
