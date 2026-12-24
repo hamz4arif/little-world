@@ -8,7 +8,9 @@
 <style>
   html,body{margin:0;height:100%;overflow:hidden;background:#7fd0f5;font-family:"Trebuchet MS",Verdana,sans-serif;user-select:none;-webkit-user-select:none}
   canvas{display:block;width:100vw;height:100vh;touch-action:none;cursor:pointer}
-  #bar{position:fixed;left:0;right:0;bottom:10px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:0 8px}
+  #bar{position:fixed;left:0;right:0;bottom:4px;display:flex;gap:8px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:#fff9 transparent;padding:4px 10px 8px;touch-action:pan-x}
+  #bar button{flex:none}#bar button:first-child{margin-left:auto}#bar button:last-child{margin-right:auto}
+  @media(pointer:coarse){#bar{scrollbar-width:none}}
   button{font:bold 18px "Trebuchet MS",Verdana,sans-serif;padding:11px 16px;border:0;border-radius:16px;background:#fff;color:#23324a;box-shadow:0 4px 0 #0004;cursor:pointer}
   button:active{transform:translateY(3px);box-shadow:0 1px 0 #0004}
   button:focus-visible{outline:4px solid #ffd23f}
@@ -22,15 +24,16 @@
   #quiz div{display:flex;gap:12px;justify-content:center;margin-top:10px}
   #quiz button{font-size:32px;min-width:72px;background:#ffd23f}
   [hidden]{display:none!important}
-  @media(max-width:600px){#bar{gap:4px;bottom:5px}#bar button{min-width:42px;font-size:10px;padding:4px 1px;border-radius:12px}#bar button i{font-size:21px}#colors{gap:5px}#colors button{width:40px;height:40px}}
+  @media(max-width:600px){#bar{gap:7px;bottom:2px}#bar button{min-width:58px;font-size:12px;padding:6px 3px;border-radius:14px}#bar button i{font-size:25px}#colors{gap:5px}#colors button{width:40px;height:40px}}
   #quiz button.dot{width:72px;height:72px;border-radius:50%}
   #bar button:disabled{opacity:.45}
-  @media(max-height:500px){#bar{gap:4px;bottom:5px}#bar button{min-width:42px;font-size:0;padding:5px 2px}#quiz{padding:6px 16px;font-size:18px}#quiz button{font-size:22px;padding:6px 12px}#quiz button.dot{width:46px;height:46px}}
+  @media(max-height:500px){#bar{gap:6px;bottom:0}#bar button{min-width:52px;font-size:0;padding:5px 2px}#quiz{padding:6px 16px;font-size:18px}#quiz button{font-size:22px;padding:6px 12px}#quiz button.dot{width:46px;height:46px}}
   #heard{position:fixed;left:14px;top:100px;max-width:42vw;background:#23324acc;color:#fff;border-radius:14px;padding:8px 14px;font-size:17px}
   #help{position:fixed;inset:0;margin:auto;width:min(620px,88vw);height:max-content;max-height:80vh;overflow:auto;background:#fff;color:#23324a;border-radius:22px;padding:18px 24px;box-sizing:border-box;font-size:18px;line-height:1.45;z-index:5;box-shadow:0 6px 30px #0005}
   #help p{margin:9px 0}
   #learn{position:fixed;left:50%;top:12px;transform:translateX(-50%);background:#fff;border-radius:28px;padding:10px 26px 14px;text-align:center;color:#23324a;box-shadow:0 6px 24px #0004;z-index:4;min-width:250px}
   #learn button{box-shadow:none}
+  #learn.turn{box-shadow:0 0 0 7px #3ddc5f,0 6px 24px #0004}#learn.nomic #ls::after{content:'🎤 Mic band hai';color:#c62828;font-weight:bold}
   #lp{display:block;margin:0 auto;font-size:min(150px,22vh);line-height:1.1;background:none;padding:0}
   #lw{font:bold 38px "Trebuchet MS",Verdana,sans-serif}#ls{min-height:26px;font-size:20px}
   #ln{background:#ffd23f;font-size:17px;padding:8px 16px}#lx{position:absolute;right:8px;top:8px;background:none;padding:6px 9px;font-size:18px}
@@ -622,7 +625,7 @@ function speak(list,done){ // list: [ [ur,hi], raftaar ] - pehle record ki hui a
   clearTimeout(talkT);const id=++spkId;
   if(playing){playing.pause();playing=null}
   if(window.speechSynthesis)speechSynthesis.cancel();
-  const end=()=>{if(id!==spkId)return;clearTimeout(talkT);talkT=setTimeout(()=>{talking=false;if(done)done()},450)};
+  const end=()=>{if(id!==spkId)return;clearTimeout(talkT);talkT=setTimeout(()=>{talking=false;talkT=setTimeout(()=>{if(done)done()},330)},120)};
   if(mute){talking=false;talkT=setTimeout(()=>{if(done)done()},1500);return}
   talking=true;msgT=Math.max(msgT,2.5);
   if(rec)try{rec.abort()}catch(_){}
@@ -681,12 +684,14 @@ function learnShow(){
 }
 function learnAsk(){
   if(!learn)return;clearTimeout(learn.t);const me=learn,w=SP[me.key];
-  speak([[w,.65],[['بولو','बोलो'],.85],[w,.65]],()=>{if(learn!==me||me.busy)return;clearTimeout(me.t);if(me.rep++<2)me.t=setTimeout(learnAsk,9000)});
+  if(ear&&ear.on){me.t=setTimeout(learnAsk,1200);return} // Salar bol raha hai, beech mein na bolo
+  speak([[['بولو','बोलो'],.85],[w,.65]],()=>{if(learn!==me||me.busy)return;clearTimeout(me.t);if(me.rep++<2)me.t=setTimeout(learnAsk,9000)});
 }
+function isWord(alts){const key=learn.key,b=BABY.filter(k=>k[0]==key);return alts.some(a=>{const ws=clean(a).split(' ');return lexeme(a)==key||(key=='car'&&lexeme(a)=='any')||b.some(k=>hit(ws,k[1])>=0)||ws.some(x=>x.length>1&&near(x,key,.5))})}
 function learnHeard(alts){
   const me=learn;if(!me||me.busy)return;
   if(alts.some(a=>hit(clean(a).split(' '),K.off)>=0))return learnEnd();
-  const w=SP[me.key],b=BABY.filter(k=>k[0]==me.key),ok=alts.some(a=>{const ws=clean(a).split(' ');return lexeme(a)==me.key||(me.key=='car'&&lexeme(a)=='any')||b.some(k=>hit(ws,k[1])>=0)||ws.some(x=>x.length>1&&near(x,me.key,.5))});
+  const w=SP[me.key],ok=isWord(alts);
   clearTimeout(me.t);me.tries++;heard((ok?'✅ ':'👂 ')+(alts[0]||'...'));
   if(ok||me.tries>=3){
     me.busy=true;if(ok)me.stars++;$('ls').textContent='⭐'.repeat(Math.min(10,me.stars));show(me.key);B.dance=3;
@@ -698,31 +703,66 @@ function learnEnd(){if(!learn)return;clearTimeout(learn.t);learn=null;$('learn')
 $('learnB').onclick=()=>{
   if(learn)return learnEnd();if(quiz)return;
   if(!$('colors').hidden)$('paint').click();
-  learn={i:0,stars:0};$('learn').hidden=false;$('learnB').classList.add('on');if(!micOn)$('mic').click();learnShow();
+  learn={i:0,stars:0};$('learn').hidden=false;$('learnB').classList.add('on');
+  const me=learn,go=()=>{if(learn!==me)return;if(!micOn)$('mic').click();learnShow()};
+  micAsk().then(go,()=>{if(learn===me){learnShow();heard('🎤 Mic ki ijazat dein (Allow)')}});
 };
+// ijazat ka sawal khula ho to bhaloo pehle jawab ka intezar kare
+async function micAsk(){
+  if(micOn||!navigator.mediaDevices)return;let st;try{st=(await navigator.permissions.query({name:'microphone'})).state}catch(_){}
+  if(st=='granted')return;(await navigator.mediaDevices.getUserMedia({audio:true})).getTracks().forEach(t=>t.stop());
+}
+setInterval(()=>{if(learn){$('learn').classList.toggle('turn',micOn&&!talking&&!learn.busy);$('learn').classList.toggle('nomic',!micOn)}},100);
 $('lp').onclick=()=>{if(learn&&!learn.busy)learnAsk()};
 $('ln').onclick=()=>{if(learn){learn.i++;learnShow()}};$('lx').onclick=learnEnd;
 document.querySelectorAll('[data-add]').forEach(b=>b.addEventListener('click',()=>utter(b.dataset.add)));
 ['train','rain','race','night'].forEach(id=>$(id).addEventListener('click',e=>{if(e.isTrusted)utter(id=='night'?(isNight?'night':'day'):id)}));
 let rec=null,micOn=false,heardT;
+// Yeh kaan sirf awaaz ki unchai dekhta hai, kuch record ya bhejta nahi. Phone par mic aik waqt mein aik hi jagah chalta hai, wahan sirf Google wala.
+const PHONE=/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent)||(/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1);
+let ear=null,resN=0,midAt=0,recLive=false;
+async function earOn(){
+  if(ear||PHONE||!navigator.mediaDevices)return;const me=ear={on:false};
+  try{
+    const st=me.st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});
+    if(ear!==me)return st.getTracks().forEach(t=>t.stop());
+    const x=me.ac=new (window.AudioContext||window.webkitAudioContext)(),an=x.createAnalyser(),buf=new Float32Array(an.fftSize=2048);x.resume();x.createMediaStreamSource(st).connect(an);
+    let floor=.004,loud=0,last=0,since=0;
+    me.t=setInterval(()=>{
+      const now=performance.now();if(talking||now<lastTone+300){loud=0;me.on=false;return}
+      an.getFloatTimeDomainData(buf);let q=0;for(const v of buf)q+=v*v;q=Math.sqrt(q/buf.length);
+      if(q>Math.max(.012,floor*3)){floor+=(q-floor)*.005;last=now;if(++loud>=4&&!me.on){me.on=true;since=now;me.n=resN}}
+      else{floor+=(q-floor)*.05;if(!me.on&&now-last>300)loud=0}
+      if(me.on&&(now-last>500||now-since>4000)){
+        me.on=false;loud=0;const n=me.n,id=spkId,done=()=>{if(micOn&&ear===me&&resN===n&&spkId===id&&!talking&&!me.on)respond([])};
+        setTimeout(()=>performance.now()-midAt<1500?setTimeout(done,1200):done(),recLive?1100:150);
+      }
+    },50);
+  }catch(_){if(ear===me)ear=null}
+}
+function earOff(){if(!ear)return;clearInterval(ear.t);if(ear.st)ear.st.getTracks().forEach(t=>t.stop());if(ear.ac)ear.ac.close();ear=null}
 function heard(m){$('heard').textContent=m;$('heard').hidden=false;clearTimeout(heardT);heardT=setTimeout(()=>$('heard').hidden=true,5000)}
-function micOff(m){micOn=false;$('mic').classList.remove('on');if(rec){rec.onend=null;rec.stop();rec=null}if(m)heard(m)}
+function micOff(m){micOn=false;$('mic').classList.remove('on');earOff();recLive=false;if(rec){rec.onend=null;rec.stop();rec=null}if(m)heard(m)}
 $('mic').onclick=()=>{
   if(micOn)return micOff('🎤 Mic band');
   const R=window.SpeechRecognition||window.webkitSpeechRecognition;
   if(!R)return heard('Awaaz ke liye Chrome mein kholein');
   if(!voice)pickVoice();
   let got=false,spoke=0;
-  rec=new R();rec.lang=vi()?'hi-IN':'ur-PK';rec.continuous=true;rec.interimResults=false;rec.maxAlternatives=5;
-  rec.onstart=()=>{if(!micOn)return;$('mic').classList.add('on')};
+  rec=new R();rec.lang=vi()?'hi-IN':'ur-PK';rec.continuous=!PHONE;rec.interimResults=true;rec.maxAlternatives=5;
+  rec.onstart=()=>{recLive=true;if(!micOn)return;$('mic').classList.add('on')};
   rec.onspeechstart=()=>{got=false;spoke=talking||performance.now()<lastTone+300?0:performance.now()};
   // awaaz aayi magar lafz na bana (bachay ki boli): phir bhi jawab do
-  rec.onspeechend=()=>{const at=spoke;if(at)setTimeout(()=>{if(micOn&&!got&&!talking&&spoke==at){spoke=0;respond([])}},1800)};
-  rec.onresult=e=>{if(talking)return;for(let i=e.resultIndex;i<e.results.length;i++)if(e.results[i].isFinal){got=true;const alts=[...e.results[i]].map(r=>r.transcript.trim()).filter(Boolean);if(alts.length)respond(alts)}};
+  rec.onspeechend=()=>{const at=spoke;if(at&&!ear)setTimeout(()=>{if(micOn&&!got&&!talking&&spoke==at){spoke=0;respond([])}},1800)};
+  rec.onresult=e=>{if(talking)return;for(let i=e.resultIndex;i<e.results.length;i++){
+    const alts=[...e.results[i]].map(r=>r.transcript.trim()).filter(Boolean);if(!alts.length)continue;
+    if(e.results[i].isFinal||learn&&!learn.busy&&isWord(alts)){got=true;resN++;respond(alts);if(talking)return}else midAt=performance.now(); // sahi lafz aate hi jawab
+  }};
   rec.onerror=e=>{if(e.error=='not-allowed'||e.error=='service-not-allowed')micOff('Mic ki ijazat dein (Allow)');else if(e.error=='network')micOff('Awaaz ke liye internet chahiye');else if(e.error=='audio-capture')micOff('Mic nahi mila')};
-  rec.onend=()=>{const again=()=>{if(!micOn)return;if(talking)return setTimeout(again,150);try{rec.start()}catch(_){}};setTimeout(again,150)};
-  micOn=true;$('mic').classList.add('on');heard('🎤 Sun raha hoon... bolo!');rec.start();
+  rec.onend=()=>{recLive=false;const again=()=>{if(!micOn)return;if(talking)return setTimeout(again,40);try{rec.start()}catch(_){}};setTimeout(again,40)};
+  micOn=true;$('mic').classList.add('on');heard('🎤 Sun raha hoon... bolo!');rec.start();earOn();
 };
+$('bar').addEventListener('wheel',e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){$('bar').scrollLeft+=e.deltaY;e.preventDefault()}},{passive:false});
 seed();
 requestAnimationFrame(frame);
 </script>
