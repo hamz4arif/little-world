@@ -33,6 +33,11 @@
   #heard{position:fixed;left:14px;top:100px;max-width:42vw;background:#23324acc;color:#fff;border-radius:14px;padding:8px 14px;font-size:17px}
   #help{position:fixed;inset:0;margin:auto;width:min(620px,88vw);height:max-content;max-height:80vh;overflow:auto;background:#fff;color:#23324a;border-radius:22px;padding:18px 24px;box-sizing:border-box;font-size:18px;line-height:1.45;z-index:5;box-shadow:0 6px 30px #0005}
   #help p{margin:9px 0}
+  #naamB{display:block;border:0;border-radius:14px;background:#ffd23f;color:#23324a;font:bold 15px inherit;font-family:inherit;padding:9px 14px;margin:0 0 12px;cursor:pointer}
+  #naam{position:fixed;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;background:#1c4b7d73;margin:0}#naam[hidden]{display:none}
+  #naam div{width:min(360px,84vw);max-height:94vh;overflow:auto;box-sizing:border-box;background:#fff;color:#23324a;border-radius:26px;padding:20px 22px;display:flex;flex-direction:column;gap:11px;text-align:center;box-shadow:0 8px 40px #0006}
+  #naam b{font-size:25px}#naam small{font-size:15px;color:#51617a}#naam input{font:bold 23px inherit;font-family:inherit;text-align:center;border:3px solid #cfe0f2;border-radius:16px;padding:9px;min-width:0;color:#23324a;outline:0;user-select:text;-webkit-user-select:text}#naam input:focus{border-color:#3f9bea}
+  #naam button{border:0;border-radius:16px;padding:12px;font:bold 20px inherit;font-family:inherit;background:#ffd23f;color:#23324a;cursor:pointer}#naam #naamX{background:none;box-shadow:none;font-size:16px;color:#2a68a8;padding:7px}
   #learn{position:fixed;left:50%;top:12px;transform:translateX(-50%);background:#fff;border-radius:28px;padding:10px 26px 14px;text-align:center;color:#23324a;box-shadow:0 6px 24px #0004;z-index:4;min-width:250px}
   #learn button{box-shadow:none}
   #learn.turn{box-shadow:0 0 0 7px #3ddc5f,0 6px 24px #0004}#learn.nomic #ls::after{content:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2726%27%20height%3D%2726%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23c62828%27%20stroke-width%3D%272.4%27%20stroke-linecap%3D%27round%27%3E%3Crect%20x%3D%279%27%20y%3D%273%27%20width%3D%276%27%20height%3D%2711%27%20rx%3D%273%27%20fill%3D%27%23c62828%27%20stroke%3D%27none%27%2F%3E%3Cpath%20d%3D%27M5.5%2011.5a6.5%206.5%200%200%200%2013%200M12%2018v3M8.5%2021h7%27%2F%3E%3Cpath%20d%3D%27M4%203l16%2018%27%20stroke%3D%27%23fff%27%20stroke-width%3D%275.5%27%2F%3E%3Cpath%20d%3D%27M4%203l16%2018%27%2F%3E%3C%2Fsvg%3E");display:inline-block;vertical-align:middle;line-height:0;margin:0 4px}
@@ -77,7 +82,8 @@ L.addEventListener('pointerdown',e=>{const b=document.createElement('span');b.cl
 <div id="quiz" hidden><span id="q"></span><div id="ans"></div></div>
 <div id="heard" hidden></div>
 <div id="learn" hidden><button id="lx" aria-label="Band karo">✖</button><button id="lp" aria-label="Phir se suno"></button><div id="lw"></div><div id="ls"></div><div id="lnav"><button id="lb" aria-label="Previous"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#23324a" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4M11 5l-7 7 7 7"/></svg></button><span id="lc"></span><button id="ln" aria-label="Next"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#23324a" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M13 5l7 7-7 7"/></svg></button></div></div>
-<div id="help" hidden><b>🎤 Yeh sab bol sakte ho</b>
+<form id="naam" hidden autocomplete="off"><div><b>👋 Bachay ka naam?</b><small>Marzi ho to likhein. Naam sirf isi phone mein rehta hai.</small><input id="naamI" maxlength="14" placeholder="Naam" aria-label="Bachay ka naam" autocapitalize="words" enterkeyhint="go"><button>▶ Khelo</button><button type="button" id="naamX">Naam ke baghair khelo</button></div></form>
+<div id="help" hidden><button id="naamB" type="button">👦 Naam likho ya badlo</button><b>🎤 Yeh sab bol sakte ho</b>
 <p data-v="road">🚗 <b>Gaariyan:</b> teen bus lao · laal gaari lao · bus ko neela karo · police ruko · truck tez · bus bari karo · truck hatao · horn · ulta chalo</p>
 <p data-v="road">🎮 <b>Khel:</b> race · ginti · car wash · petrol · train · laal batti · party · naya khel</p>
 <p data-v="jungle">🐘 <b>Jaanwar dabao:</b> woh apna naam bolega. 🐾 Naye dabao to doosre jaanwar aayenge</p>
@@ -145,6 +151,9 @@ L.addEventListener('pointerdown',e=>{const b=document.createElement('span');b.cl
 <script>
 const cv=document.getElementById('c'),g=cv.getContext('2d');
 let W,H,U,t=0,last=0,speed=1,night=0,isNight=false,wave=0,msg='Salaam dost!',msgT=5;
+let NAAM='';try{NAAM=localStorage.lwNaam||''}catch(_){}
+const naamDo=s=>NAAM?s.replace(/^Shabash!/,'Shabash '+NAAM+'!').replace(/^Dost,/,NAAM+',').replace(/^(Walaikum salaam|Khuda hafiz)!/,'$1 '+NAAM+'!').replace('Salaam dost!','Salaam '+NAAM+'!'):s;
+msg=naamDo(msg);
 const NAMED=[['#e63946','laal'],['#1d74d8','neeli'],['#ffb703','peeli'],['#2fa84f','hari'],['#ff5fa2','gulabi'],['#8e44ad','jamni'],['#ff7f50','narangi']];
 const COLORS=NAMED.map(n=>n[0]);
 let red=false,washOn=false,brush=null,quiz=null,pumpOn=false,raining=false,wet=0,bowT=0,train=null,flip=1,mute=false,snow=false,flash=0,sunT=0,fwT=0,fwN=0;
@@ -182,7 +191,7 @@ function horn(k){
   else if(k=='bus'||k=='truck'){tone(220,0,.5);tone(277,0,.5)}
   else{tone(440,0,.16);tone(554,0,.16);tone(440,.22,.25);tone(554,.22,.25)}
 }
-function say(s){msg=s;msgT=3;wave=2}
+function say(s){msg=naamDo(s);msgT=3;wave=2}
 
 function rr(x,y,w,h,r,c){g.fillStyle=c;g.beginPath();g.roundRect(x,y,w,h,r);g.fill()}
 function ci(x,y,r,c){g.fillStyle=c;g.beginPath();g.arc(x,y,r,0,7);g.fill()}
@@ -583,7 +592,7 @@ function raceStep(dt){
     const w=cars.filter(c=>c.x+half(c)>=FX()).sort((a,b)=>(b===r.mine)-(a===r.mine))[0];
     if(w){
       r.phase='end';const won=w===r.mine,mine=quiz;w.jump=1;$('ans').innerHTML='';
-      $('q').textContent=won?'🏆 Aap jeet gaye!':NAMED.find(n=>n[0]==w.color)[1]+' gaari jeet gayi! Phir se khelo!';
+      $('q').textContent=won?'🏆 '+(NAAM?naamDo('Shabash! '):'')+'Aap jeet gaye!':NAMED.find(n=>n[0]==w.color)[1]+' gaari jeet gayi! Phir se khelo!';
       if(won){[523,659,784,1047,784,1047].forEach((f,i)=>tone(f,i*.14,.24,'sine',.16));for(let i=0;i<140;i++)bits.push({x:Math.random()*W,y:H*.3,vx:(Math.random()-.5)*300,vy:-Math.random()*300,l:2.4,r:4+Math.random()*6,c:pick(COLORS)})}
       else tone(300,0,.4,'sine',.15);
       setTimeout(()=>{if(quiz===mine)endQuiz()},4500);
@@ -611,7 +620,7 @@ $('count').onclick=()=>{
   const lo=Math.max(1,n-(Math.random()*3|0));
   for(let k=lo;k<lo+3;k++){const b=document.createElement('button');b.textContent=k;b.onclick=()=>{
     if(quiz.done)return;
-    if(k==n){quiz.done=true;const mine=quiz;$('q').textContent='Shabash! '+n+' '+target[1]+'!';cars.forEach(c=>{if(c.color==target[0])c.jump=1});
+    if(k==n){quiz.done=true;const mine=quiz;$('q').textContent=naamDo('Shabash! ')+n+' '+target[1]+'!';cars.forEach(c=>{if(c.color==target[0])c.jump=1});
       [523,659,784,1047].forEach((f,i)=>tone(f,i*.13,.22,'sine',.16));
       for(let i=0;i<120;i++)bits.push({x:Math.random()*W,y:H*.3,vx:(Math.random()-.5)*300,vy:-Math.random()*300,l:2,r:4+Math.random()*6,c:pick(COLORS)});
       setTimeout(()=>{if(quiz===mine)endQuiz()},3500);
@@ -847,8 +856,11 @@ function pickVoice(){
   voice=by('ur')||by('hi')||null;
 }
 if(window.speechSynthesis){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+// naam sirf phone ki apni (offline) awaaz se, taake naam internet par na jaye
+const naamVoice=()=>{const vs=window.speechSynthesis?speechSynthesis.getVoices().filter(v=>v.localService):[];for(const l of ['ur','hi','en-in','en']){const v=vs.find(v=>v.lang.toLowerCase().replace('_','-').startsWith(l));if(v)return v}return null};
 let playing=null;
 function speak(list,done){ // list: [ [ur,hi], raftaar ] - pehle record ki hui awaaz, na ho to browser ki
+  if(NAAM)list=list.flatMap(e=>PRAISE.includes(e[0])?[e,[[NAAM,NAAM],.85]]:[e]);
   clearTimeout(talkT);const id=++spkId;
   if(playing){playing.pause();playing=null}
   if(window.speechSynthesis)speechSynthesis.cancel();
@@ -861,7 +873,7 @@ function speak(list,done){ // list: [ [ur,hi], raftaar ] - pehle record ki hui a
     if(id!==spkId)return;if(i>=list.length)return end();
     const [w,r]=list[i++],go=()=>setTimeout(next,140),b=CLIPS[w[0]];
     if(b){const a=playing=new Audio('data:audio/mpeg;base64,'+b);a.playbackRate=r<=.6?.75:r<=.75?.87:1;a.onended=go;a.onerror=go;a.play().catch(go)}
-    else if(voice){const u=new SpeechSynthesisUtterance(w[vi()]);u.voice=voice;u.lang=voice.lang;u.rate=r||.85;u.pitch=1.25;u.onend=go;u.onerror=go;speechSynthesis.speak(u)}
+    else if(w[0]===NAAM?naamVoice():voice){const v=w[0]===NAAM?naamVoice():voice,u=new SpeechSynthesisUtterance(w[vi()]);u.voice=v;u.lang=v.lang;u.rate=r||.85;u.pitch=1.25;u.onend=go;u.onerror=go;speechSynthesis.speak(u)}
     else go();
   };
   next();talkT=setTimeout(end,2500+list.length*3000);
@@ -1000,7 +1012,12 @@ $('mic').onclick=()=>{
 };
 $('bar').addEventListener('wheel',e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){$('bar').scrollLeft+=e.deltaY;e.preventDefault()}},{passive:false});
 seed();
-picsReady.then(()=>{requestAnimationFrame(frame);LOAD(1)});
+// naam poochna: sirf pehli dafa, phir Madad ke button se badla ja sakta hai
+function naamPoocho(){$('naamI').value=NAAM;$('naam').hidden=false}
+function naamRakho(n){NAAM=n.replace(/[^\p{L}\p{M} '-]/gu,'').replace(/\s+/g,' ').trim().slice(0,14);try{localStorage.lwNaam=NAAM}catch(_){}
+  $('naamI').blur();$('naam').hidden=true;say('Salaam dost!');if(NAAM)speak([[['سلام','सलाम'],.9],[[NAAM,NAAM],.85]])}
+$('naam').onsubmit=e=>{e.preventDefault();naamRakho($('naamI').value)};$('naamX').onclick=()=>naamRakho('');$('naamB').onclick=naamPoocho;
+picsReady.then(()=>{requestAnimationFrame(frame);LOAD(1);let pehle=null;try{pehle=localStorage.lwNaam}catch(_){}if(pehle==null)naamPoocho()});
 </script>
 </body>
 </html>
