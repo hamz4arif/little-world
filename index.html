@@ -39,7 +39,7 @@
   #lp{display:block;margin:0 auto;font-size:min(150px,22vh);line-height:1.1;background:none;padding:0}
   #lp img{display:block;height:min(150px,22vh);max-width:76vw;object-fit:contain;margin:4px auto}
   #lw{font:bold 38px "Trebuchet MS",Verdana,sans-serif}#ls{min-height:26px;font-size:20px}
-  #ln{background:#ffd23f;font-size:17px;padding:8px 16px}#lx{position:absolute;right:8px;top:8px;background:none;padding:6px 9px;font-size:18px}
+  #lc{position:absolute;left:16px;top:14px;font-size:14px;font-weight:bold;color:#5b6b82;background:#fffc;border-radius:9px;padding:1px 6px}#lnav{display:flex;gap:10px;justify-content:center;margin-top:4px}#ln,#lb{background:#ffd23f;font-size:17px;padding:8px 16px}#lb{background:#e4ebf3}#lx{position:absolute;right:8px;top:8px;background:none;padding:6px 9px;font-size:18px}
 </style>
 </head>
 <body>
@@ -47,7 +47,7 @@
 <div id="colors" hidden></div>
 <div id="quiz" hidden><span id="q"></span><div id="ans"></div></div>
 <div id="heard" hidden></div>
-<div id="learn" hidden><button id="lx" aria-label="Band karo">✖</button><button id="lp" aria-label="Phir se suno"></button><div id="lw"></div><div id="ls"></div><button id="ln">Agla ➡️</button></div>
+<div id="learn" hidden><span id="lc"></span><button id="lx" aria-label="Band karo">✖</button><button id="lp" aria-label="Phir se suno"></button><div id="lw"></div><div id="ls"></div><div id="lnav"><button id="lb">⬅️ Pichla</button><button id="ln">Agla ➡️</button></div></div>
 <div id="help" hidden><b>🎤 Yeh sab bol sakte ho</b>
 <p data-v="road">🚗 <b>Gaariyan:</b> teen bus lao · laal gaari lao · bus ko neela karo · police ruko · truck tez · bus bari karo · truck hatao · horn · ulta chalo</p>
 <p data-v="road">🎮 <b>Khel:</b> race · ginti · car wash · petrol · train · laal batti · party · naya khel</p>
@@ -854,7 +854,7 @@ let learn=null;
 function learnShow(){
   if(!learn)return;clearTimeout(learn.t);
   const k=LEARN[learn.i%LEARN.length];try{localStorage.salarSeekho=learnAt=learn.i%LEARN.length}catch(_){}Object.assign(learn,{key:k,tries:0,rep:0,busy:false});
-  if(JAANWAR[k])$('lp').innerHTML='<img alt="" src="'+JAANWAR[k]+'">';else $('lp').textContent=PIC[k]||k;$('lw').textContent=SP[k][2];$('ls').textContent='⭐'.repeat(Math.min(10,learn.stars));
+  if(JAANWAR[k])$('lp').innerHTML='<img alt="" src="'+JAANWAR[k]+'">';else $('lp').textContent=PIC[k]||k;$('lw').textContent=SP[k][2];$('lc').textContent=LEARN.indexOf(k)+1+' / '+LEARN.length;$('ls').textContent='⭐'.repeat(Math.min(10,learn.stars));
   learnAsk();
 }
 function learnAsk(){
@@ -894,7 +894,8 @@ async function micAsk(){
 }
 setInterval(()=>{if(learn){$('learn').classList.toggle('turn',micOn&&!talking&&!learn.busy);$('learn').classList.toggle('nomic',!micOn)}},100);
 $('lp').onclick=()=>{if(learn&&!learn.busy)learnAsk()};
-$('ln').onclick=()=>{if(learn){learn.i++;learnShow()}};$('lx').onclick=learnEnd;
+const learnGo=d=>{if(!learn)return;const n=LEARN.length;learn.i=(LEARN.indexOf(learn.key)+d+n)%n;learn.quiet=0;learnShow()};
+$('ln').onclick=()=>learnGo(1);$('lb').onclick=()=>learnGo(-1);$('lx').onclick=learnEnd;
 document.querySelectorAll('[data-add]').forEach(b=>b.addEventListener('click',()=>utter(b.dataset.add)));
 ['train','rain','race','night'].forEach(id=>$(id).addEventListener('click',e=>{if(e.isTrusted)utter(id=='night'?(isNight?'night':'day'):id)}));
 let rec=null,micOn=false,heardT;
