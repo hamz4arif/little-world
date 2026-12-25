@@ -39,7 +39,7 @@
   #lp{display:block;margin:0 auto;font-size:min(150px,22vh);line-height:1.1;background:none;padding:0}
   #lp img{display:block;height:min(150px,22vh);max-width:76vw;object-fit:contain;margin:4px auto}
   #lw{font:bold 38px "Trebuchet MS",Verdana,sans-serif}#ls{min-height:26px;font-size:20px}
-  #lc{position:absolute;left:16px;top:14px;font-size:14px;font-weight:bold;color:#5b6b82;background:#fffc;border-radius:9px;padding:1px 6px}#lnav{display:flex;gap:10px;justify-content:center;margin-top:4px}#ln,#lb{background:#ffd23f;font-size:17px;padding:8px 16px}#lb{background:#e4ebf3}#lx{position:absolute;right:8px;top:8px;background:none;padding:6px 9px;font-size:18px}
+  #lc{font-size:14px;font-weight:bold;color:#5b6b82;min-width:66px;white-space:nowrap}#lnav{display:flex;align-items:center;gap:10px;justify-content:center;margin-top:4px}#ln,#lb{background:#ffd23f;padding:7px 26px;line-height:0}#lb{background:#e4ebf3}#lx{position:absolute;right:8px;top:8px;background:none;padding:6px 9px;font-size:18px}
 </style>
 </head>
 <body>
@@ -47,7 +47,7 @@
 <div id="colors" hidden></div>
 <div id="quiz" hidden><span id="q"></span><div id="ans"></div></div>
 <div id="heard" hidden></div>
-<div id="learn" hidden><span id="lc"></span><button id="lx" aria-label="Band karo">✖</button><button id="lp" aria-label="Phir se suno"></button><div id="lw"></div><div id="ls"></div><div id="lnav"><button id="lb">⬅️ Pichla</button><button id="ln">Agla ➡️</button></div></div>
+<div id="learn" hidden><button id="lx" aria-label="Band karo">✖</button><button id="lp" aria-label="Phir se suno"></button><div id="lw"></div><div id="ls"></div><div id="lnav"><button id="lb" aria-label="Previous"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#23324a" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4M11 5l-7 7 7 7"/></svg></button><span id="lc"></span><button id="ln" aria-label="Next"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#23324a" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M13 5l7 7-7 7"/></svg></button></div></div>
 <div id="help" hidden><b>🎤 Yeh sab bol sakte ho</b>
 <p data-v="road">🚗 <b>Gaariyan:</b> teen bus lao · laal gaari lao · bus ko neela karo · police ruko · truck tez · bus bari karo · truck hatao · horn · ulta chalo</p>
 <p data-v="road">🎮 <b>Khel:</b> race · ginti · car wash · petrol · train · laal batti · party · naya khel</p>
