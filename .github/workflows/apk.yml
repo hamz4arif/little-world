@@ -1,0 +1,57 @@
+name: APK
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['app/**', 'play/**', '.github/workflows/apk.yml']
+permissions:
+  contents: read
+concurrency: { group: apk, cancel-in-progress: true }
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults: { run: { working-directory: app } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      # wahi debug key, taake naya APK purane ke upar lag jaye
+      - uses: actions/cache@v4
+        with: { path: ~/.android/debug.keystore, key: debug-key }
+      - run: command -v convert || (sudo apt-get update && sudo apt-get install -y imagemagick)
+      - run: npm install --no-audit --no-fund --ignore-scripts
+      - run: node banao.mjs www && npx cap add android && node banao.mjs android
+        env: { BUILD_NO: '${{ github.run_number }}' }
+      - run: cd android && ./gradlew assembleDebug --no-daemon -q && cp app/build/outputs/apk/debug/app-debug.apk ../little-world.apk
+      - uses: actions/upload-artifact@v4
+        with: { name: little-world-apk, path: app/little-world.apk }
+  test:
+    needs: apk
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/download-artifact@v4
+        with: { name: little-world-apk, path: app }
+      - run: echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules && sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          working-directory: app
+          script: |
+            adb install -r little-world.apk
+            adb shell pm grant io.github.hamz4arif.littleworld android.permission.RECORD_AUDIO
+            adb shell am start -n io.github.hamz4arif.littleworld/.MainActivity
+            node test.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: test-tasveerein, path: app/shots }
