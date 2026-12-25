@@ -964,24 +964,25 @@ function learnShow(){
 function learnAsk(){
   if(!learn)return;clearTimeout(learn.t);const me=learn,w=SP[me.key];
   if(ear&&ear.on){me.t=setTimeout(learnAsk,1200);return} // bacha bol raha hai, beech mein na bolo
-  speak([[['بولو','बोलो'],.85],[w,.65]],()=>{if(learn!==me||me.busy)return;clearTimeout(me.t);me.t=setTimeout(me.rep++<1?learnAsk:learnSkip,7000)});
+  speak([[['بولو','बोलो'],.85],[w,.65]],()=>{if(learn!==me||me.busy)return;clearTimeout(me.t);me.pucha=performance.now();me.t=setTimeout(me.rep++<1?learnAsk:learnSkip,me.rep<2?8000:11000)}); // doosri dafa ke baad zyada waqt
 }
 // khamoshi: button ke baghair agla lafz. 4 lafz tak koi na bole to ruk kar sunta rehta hai
 function learnSkip(){
-  const me=learn;if(!me||me.busy)return;if(ear&&ear.on){me.t=setTimeout(learnSkip,1200);return}
+  const me=learn;if(!me||me.busy)return;if(ear&&ear.on||performance.now()-midAt<2500){me.t=setTimeout(learnSkip,1500);return}
   if(++me.quiet>=4)return;me.i++;learnShow();
 }
 function isWord(alts){const key=learn.key,b=BABY.filter(k=>k[0]==key);return alts.some(a=>{const ws=clean(a).split(' ');return lexeme(a)==key||(key=='car'&&lexeme(a)=='any')||b.some(k=>hit(ws,k[1])>=0)||ws.some(x=>x.length>1&&near(x,key,.5))})}
 function learnHeard(alts){
   const me=learn;if(!me||me.busy)return;
   if(alts.some(a=>hit(clean(a).split(' '),K.off)>=0))return learnEnd();
-  const w=SP[me.key],ok=isWord(alts);
+  const w=SP[me.key],ok=isWord(alts),der=performance.now()-(me.pucha||0);
+  if(!ok&&!alts.length&&der<2500)return; // beep, shor ya bhaloo ki apni goonj: bachay ka jawab nahi
   clearTimeout(me.t);me.tries++;me.quiet=0;heard((ok?'✅ ':'👂 ')+(alts[0]||'...'));
-  if(ok||!alts.length||me.tries>=2){
+  if(ok||me.tries>=4||me.tries>=3&&der>=4000){ // sahi lafz par foran agli cheez, warna kam az kam teen mauqe
     me.busy=true;if(ok)me.stars++;$('ls').textContent='⭐'.repeat(Math.min(10,me.stars));show(me.key);B.dance=3;
     if(ok){fwT=1.5;say('Shabash!')}else say('Bohat achhe!');
     speak([[pick(PRAISE),.95],[w,.7]],()=>{if(learn===me){me.i++;me.t=setTimeout(learnShow,1300)}});
-  }else{say('Shabash! '+w[2]+'!');speak([[['واہ!','वाह!'],.9],[w,.55]],()=>{if(learn===me&&!me.busy)me.t=setTimeout(learnAsk,5000)})}
+  }else{say('Shabash! '+w[2]+'!');speak([[['واہ!','वाह!'],.9],[w,.55]],()=>{if(learn===me&&!me.busy){me.pucha=performance.now();me.t=setTimeout(learnAsk,7000)}})}
 }
 function learnEnd(){if(!learn)return;clearTimeout(learn.t);learn=null;$('learn').hidden=true;$('learnB').classList.remove('on');speak([[PRAISE[0],.9]])}
 $('learnB').onclick=()=>{
@@ -1067,7 +1068,7 @@ $('mic').onclick=()=>{
   rec.onstart=()=>{recLive=true;if(!micOn)return;$('mic').classList.add('on')};
   rec.onspeechstart=()=>{got=false;spoke=talking||performance.now()<lastTone+300?0:performance.now()};
   // awaaz aayi magar lafz na bana (bachay ki boli): phir bhi jawab do
-  rec.onspeechend=()=>{const at=spoke;if(at&&!ear)setTimeout(()=>{if(micOn&&!got&&!talking&&spoke==at){spoke=0;respond([])}},1800)};
+  rec.onspeechend=()=>{const at=spoke;if(at&&!ear)setTimeout(()=>{if(micOn&&!got&&!talking&&spoke==at){spoke=0;respond([])}},PHONE?3000:1800)};
   rec.onresult=e=>{if(talking)return;for(let i=e.resultIndex;i<e.results.length;i++){
     const alts=[...e.results[i]].map(r=>r.transcript.trim()).filter(Boolean);if(!alts.length)continue;
     if(e.results[i].isFinal||learn&&!learn.busy&&isWord(alts)){got=true;resN++;respond(alts);if(talking)return}else midAt=performance.now(); // sahi lafz aate hi jawab
