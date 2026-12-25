@@ -20,7 +20,7 @@ out.clip = await js("return await new Promise(r=>{speak([[PRAISE[0],.9],[SP.car,
 await js("setView('jungle')"); await nap(1500); shot('3-jungle'); await js("setView('sea')"); await nap(1500); shot('4-samundar'); await js("setView('road')");
 await js("window.EV=[];Capacitor.Plugins.LittleWorld.addListener('sr',e=>EV.push(e.type+(e.error?':'+e.error:'')));document.getElementById('mic').click()"); await nap(9000);
 out.mic = await js("return {ev:EV.slice(0,12),n:EV.length,micOn,likha:document.getElementById('heard').textContent}"); shot('5-mic');
-await js("if(micOn)micOff();document.getElementById('learnB').click()"); await nap(2500); shot('6-seekho'); out.seekho = await js("const r=document.getElementById('lc').textContent;learnEnd();if(micOn)micOff();return r");
+await js("if(micOn)micOff();document.getElementById('learnB').click()"); await nap(900); shot('6-hisse'); await js("document.querySelector('#hg button').click()"); await nap(2500); shot('6-seekho'); out.seekho = await js("const r=document.getElementById('lc').textContent;learnEnd();if(micOn)micOff();return r");
 // asli natija aaye to khel theek jawab deta hai?
 out.bola = await js("const n=acts.length;respond(['elephant']);return {naye:acts.length-n,msg}");
 await js("document.getElementById('setB').click()"); await nap(700); shot('7-settings'); await js("document.getElementById('setX').click()");
