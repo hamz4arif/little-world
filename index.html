@@ -5,6 +5,7 @@
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Little World</title>
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#7fd0f5">
 <style>
   html,body{margin:0;height:100%;overflow:hidden;background:#7fd0f5;font-family:"Trebuchet MS",Verdana,sans-serif;user-select:none;-webkit-user-select:none}
   canvas{display:block;touch-action:none;cursor:pointer}
@@ -50,6 +51,7 @@
   #bas{z-index:35;background:#14264ae6}#bas>div{text-align:center}#bas b{font-size:64px}#bas p{margin:8px 0 14px;font-size:18px}#bas label{font-size:15px;color:#51617a}#bas input{width:80px;font:bold 20px "Trebuchet MS",Verdana,sans-serif;text-align:center;border:3px solid #cfe0f2;border-radius:14px;padding:7px;margin:6px;color:#23324a}#bas button{font-size:16px;background:#ffd23f}
   #learn{position:fixed;left:50%;top:12px;transform:translateX(-50%);background:#fff;border-radius:28px;padding:10px 26px 14px;text-align:center;color:#23324a;box-shadow:0 6px 24px #0004;z-index:4;min-width:250px}
   #learn button{box-shadow:none}
+  #parda{display:none;position:fixed;inset:0;z-index:3;background:#1c4b7d66;touch-action:none}#learn:not([hidden])+#parda{display:block}
   #learn.turn{box-shadow:0 0 0 7px #3ddc5f,0 6px 24px #0004}#learn.nomic #ls::after{content:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2726%27%20height%3D%2726%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23c62828%27%20stroke-width%3D%272.4%27%20stroke-linecap%3D%27round%27%3E%3Crect%20x%3D%279%27%20y%3D%273%27%20width%3D%276%27%20height%3D%2711%27%20rx%3D%273%27%20fill%3D%27%23c62828%27%20stroke%3D%27none%27%2F%3E%3Cpath%20d%3D%27M5.5%2011.5a6.5%206.5%200%200%200%2013%200M12%2018v3M8.5%2021h7%27%2F%3E%3Cpath%20d%3D%27M4%203l16%2018%27%20stroke%3D%27%23fff%27%20stroke-width%3D%275.5%27%2F%3E%3Cpath%20d%3D%27M4%203l16%2018%27%2F%3E%3C%2Fsvg%3E");display:inline-block;vertical-align:middle;line-height:0;margin:0 4px}
   #lp{display:block;margin:0 auto;font-size:min(150px,22vh);line-height:1.1;background:none;padding:0}
   #lp img{display:block;height:min(150px,22vh);max-width:76vw;object-fit:contain;margin:4px auto}
@@ -113,6 +115,8 @@ const BOL={
 "Khud nahi":["خود نہیں","Manual"],
 "Seekho: progress":["سیکھو: پیش رفت","Learn: progress"],
 "Sab hisse shuru se":["سب حصے شروع سے","Restart all topics"],
+"App phone mein lagayen":["ایپ فون میں لگائیں","Get the app"],
+"Install karein":["انسٹال کریں","Install"],
 "Ho gaya":["ہو گیا","Done"],
 "Khel kuch jama nahi karta. Bolne par awaaz lafz pehchanne ke liye phone ya browser ki speech service (aam tor par Google) ke paas jati hai. Mic band ho to kuch nahi jata.":["کھیل کچھ جمع نہیں کرتا۔ بولنے پر آواز لفظ پہچاننے کے لیے فون یا براؤزر کی اسپیچ سروس (عام طور پر گوگل) کے پاس جاتی ہے۔ مائیک بند ہو تو کچھ نہیں جاتا۔","The game collects nothing. When you speak, your voice goes to the phone or browser speech service (usually Google) to recognise words. Nothing is sent when the mic is off."],
 "Bhaloo thak gaya!":["بھالو تھک گیا!","Bear is tired!"],
@@ -692,6 +696,7 @@ L.addEventListener('pointerdown',e=>{const b=document.createElement('span');b.cl
 <div id="quiz" hidden><span id="q"></span><div id="ans"></div></div>
 <div id="heard" hidden></div>
 <div id="learn" hidden><button id="lx" aria-label="Band karo">✖</button><button id="lh" aria-label="Doosra hissa chuno"><svg viewBox="0 0 24 24" width="22" height="22" fill="#23324a"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg></button><button id="lp" aria-label="Phir se suno"></button><div id="lw"></div><div id="ls"></div><div id="lnav"><button id="lb" aria-label="Previous"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#23324a" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4M11 5l-7 7 7 7"/></svg></button><span id="lc"></span><button id="ln" aria-label="Next"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#23324a" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M13 5l7 7-7 7"/></svg></button></div></div>
+<div id="parda"></div>
 <div id="help" hidden><b>🎤 Yeh sab bol sakte ho</b>
 <p data-v="road">🚗 <b>Gaariyan:</b> teen bus lao · laal gaari lao · bus ko neela karo · police ruko · truck tez · bus bari karo · truck hatao · horn · ulta chalo</p>
 <p data-v="road">🎮 <b>Khel:</b> race · ginti · car wash · petrol · train · laal batti · party · naya khel</p>
@@ -715,6 +720,7 @@ L.addEventListener('pointerdown',e=>{const b=document.createElement('span');b.cl
 <p>⏰ Khelne ka waqt</p><span data-s="waqt"><button value="0">Khula</button><button value="10">10 min</button><button value="20">20 min</button><button value="30">30 min</button></span>
 <p>⭐ Seekho: agli cheez kitni dair baad</p><span data-s="agla"><button value="5">5 sec</button><button value="8">8 sec</button><button value="12">12 sec</button><button value="20">20 sec</button><button value="0">Khud nahi</button></span>
 <p>⭐ Seekho: progress</p><span><button id="setR">Sab hisse shuru se</button></span>
+<div id="lagao" hidden><p>📲 App phone mein lagayen</p><span><button id="lagaoB">Install karein</button></span></div>
 <small>🔒 Khel kuch jama nahi karta. Bolne par awaaz lafz pehchanne ke liye phone ya browser ki speech service (aam tor par Google) ke paas jati hai. Mic band ho to kuch nahi jata.</small></div></div>
 <form id="bas" hidden autocomplete="off"><div><b>🐻💤</b><h2>Bhaloo thak gaya!</h2><p>Aaj ka khel khatam. Phir milenge!</p><label for="basI" id="basQ"></label><input id="basI" inputmode="numeric" maxlength="3"><button>Aur khelo</button></div></form>
 <div id="bar">
@@ -1856,6 +1862,14 @@ HISSE.unshift(['1 2 3','#123',Object.keys(AUR).filter(k=>/^n\d/.test(k))],['A B 
 let kahan={};try{kahan=JSON.parse(localStorage.lwHisse||'null')||{'Sab kuch':+localStorage.salarSeekho||0}}catch(_){} // har hisse mein aakhri tasveer
 const PIC={car:'🚗',bus:'🚌',train:'🚂',truck:'🚚',police:'🚓',fire:'🚒'};
 let learn=null;
+// Seekho mein screen on rakhna. 5 minute koi nayi cheez na aaye to phone apni marzi se so sakta hai
+let jaag=null,jaagT;
+function jaagte(){
+  clearTimeout(jaagT);jaagT=setTimeout(soneDo,3e5);
+  if(jaag||!navigator.wakeLock)return;const me=jaag={};
+  navigator.wakeLock.request('screen').then(l=>{if(jaag!==me)return l.release();me.l=l;l.onrelease=()=>{if(jaag===me)jaag=null}}).catch(()=>{if(jaag===me)jaag=null});
+}
+function soneDo(){clearTimeout(jaagT);const me=jaag;jaag=null;if(me&&me.l)me.l.release()}
 const aglaSec=()=>{let v;try{v=localStorage.lwAgla}catch(_){}return v===undefined?8:+v}; // Settings: agli cheez kitne second baad, 0 = khud nahi
 const SEEKHO_MIC=false; // abhi Seekho mein mic band hai: lafz do dafa bolta hai, phir agli cheez. true karein to mic wapas
 const tasveer=k=>JAANWAR[k]||PHOTO[{car:'gaari',bus:'bus',train:'engine'}[k]];
@@ -1866,7 +1880,7 @@ function learnShow(){
   learnAsk();
 }
 function learnAsk(){
-  if(!learn)return;clearTimeout(learn.t);const me=learn,w=bolna(me.key);
+  if(!learn)return;clearTimeout(learn.t);jaagte();const me=learn,w=bolna(me.key);
   if(ear&&ear.on){me.t=setTimeout(learnAsk,1200);return} // Salar bol raha hai, beech mein na bolo
   speak([[['بولو','बोलो'],.85],...w.map(x=>[x,.65])],()=>{if(learn!==me||me.busy)return;clearTimeout(me.t);me.pucha=performance.now();
     if(SEEKHO_MIC)return me.t=setTimeout(me.rep++<1?learnAsk:learnSkip,me.rep<2?8000:11000);
@@ -1892,7 +1906,7 @@ function learnHeard(alts){
     speak([[pick(PRAISE),.95],...w.map(x=>[x,.7])],()=>{if(learn===me){me.i++;me.t=setTimeout(learnShow,1300)}});
   }else{say('Shabash! '+nm+'!');speak([[['واہ!','वाह!'],.9],...w.map(x=>[x,.55])],()=>{if(learn===me&&!me.busy){me.pucha=performance.now();me.t=setTimeout(learnAsk,7000)}})}
 }
-function learnEnd(){if(!learn)return;clearTimeout(learn.t);learn=null;$('learn').hidden=true;$('learnB').classList.remove('on');speak([[PRAISE[0],.9]])}
+function learnEnd(){if(!learn)return;clearTimeout(learn.t);learn=null;soneDo();$('bar').inert=false;$('learn').hidden=true;$('learnB').classList.remove('on');speak([[PRAISE[0],.9]])}
 $('learnB').onclick=()=>{
   if(learn)return learnEnd();if(!$('hisse').hidden)return $('hisse').hidden=true;if(quiz)return;hisseDikhao()};
 function hisseDikhao(){
@@ -1902,7 +1916,7 @@ $('lh').onclick=()=>{learnEnd();hisseDikhao()};
 function seekhoShuru(i){
   const [naam,,list]=HISSE[i];$('hisse').hidden=true;if(learn||quiz)return;
   if(!$('colors').hidden)$('paint').click();
-  learn={naam,list,i:kahan[naam]||0,stars:0,quiet:0};$('learn').hidden=false;$('learnB').classList.add('on');
+  learn={naam,list,i:kahan[naam]||0,stars:0,quiet:0};$('bar').inert=true;$('learn').hidden=false;$('learnB').classList.add('on');
   const me=learn,go=()=>{if(learn!==me)return;if(!micOn)$('mic').click();learnShow()};
   if(!SEEKHO_MIC){if(micOn)micOff();return learnShow()}
   micAsk().then(go,()=>{if(learn===me){learnShow();heard('🎤 Mic ki ijazat dein (Allow)')}});
@@ -1988,6 +2002,10 @@ $('mic').onclick=()=>{
   micOn=true;$('mic').classList.add('on');heard('🎤 Sun raha hoon... bolo!');rec.start();earOn();
 };
 $('bar').addEventListener('wheel',e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){$('bar').scrollLeft+=e.deltaY;e.preventDefault()}},{passive:false});
+// Chrome se install aur baghair internet: sw.js khel ki copy phone mein rakhta hai. Android app (APK) mein yeh nahi chahiye
+if(navigator.serviceWorker&&!window.Capacitor)navigator.serviceWorker.register('sw.js').then(()=>{if(matchMedia('(display-mode:standalone)').matches&&navigator.storage)navigator.storage.persist()}).catch(()=>{});
+let lagana=null;addEventListener('beforeinstallprompt',e=>{lagana=e;$('lagao').hidden=false});addEventListener('appinstalled',()=>$('lagao').hidden=true);
+$('lagaoB').onclick=()=>{if(lagana)lagana.prompt();lagana=null;$('lagao').hidden=true};
 seed();
 picsReady.then(()=>{requestAnimationFrame(frame);LOAD(1)});
 </script>
