@@ -57,6 +57,13 @@
   #learn button{box-shadow:none}
   #parda{display:none;position:fixed;inset:0;z-index:3;background:#1c4b7d66;touch-action:none}#learn:not([hidden])+#parda{display:block}
   #learn.turn{box-shadow:0 0 0 7px #3ddc5f,0 6px 24px #0004}#learn.nomic #ls::after{content:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2726%27%20height%3D%2726%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23c62828%27%20stroke-width%3D%272.4%27%20stroke-linecap%3D%27round%27%3E%3Crect%20x%3D%279%27%20y%3D%273%27%20width%3D%276%27%20height%3D%2711%27%20rx%3D%273%27%20fill%3D%27%23c62828%27%20stroke%3D%27none%27%2F%3E%3Cpath%20d%3D%27M5.5%2011.5a6.5%206.5%200%200%200%2013%200M12%2018v3M8.5%2021h7%27%2F%3E%3Cpath%20d%3D%27M4%203l16%2018%27%20stroke%3D%27%23fff%27%20stroke-width%3D%275.5%27%2F%3E%3Cpath%20d%3D%27M4%203l16%2018%27%2F%3E%3C%2Fsvg%3E");display:inline-block;vertical-align:middle;line-height:0;margin:0 4px}
+  #ll{position:absolute;left:8px;top:50px;background:none;padding:6px 8px;font-size:21px;line-height:1.1}
+  /* taala: poori screen par shaffaf parda, sirf taale wala button zinda */
+  #taala{position:fixed;inset:0;z-index:25;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+  #taala button{position:absolute;right:10px;top:10px;width:56px;height:56px;padding:0;border-radius:50%;font-size:25px;line-height:1;touch-action:none;transform:none;background:conic-gradient(#3ddc5f var(--bhara,0%),#fff 0)}
+  #taala button::before{content:"";position:absolute;inset:6px;border-radius:50%;background:#fff}#taala button i{position:relative;font-style:normal}
+  #taala p{position:absolute;right:10px;top:74px;margin:0;max-width:210px;background:#23324aee;color:#fff;border-radius:14px;padding:8px 13px;font-size:16px;line-height:1.4;text-align:center}html[data-z=ur] #taala p{direction:rtl;line-height:1.75}
+  #learn.band :is(#lx,#lh,#ll,#lb,#ln){visibility:hidden}
   #lp{display:block;margin:0 auto;font-size:min(150px,22vh);line-height:1.1;background:none;padding:0}
   #lp img{display:block;height:min(150px,22vh);max-width:76vw;object-fit:contain;margin:4px auto}
   .aur{padding:0 20px;display:flex;align-items:center;justify-content:center;gap:14px;height:min(150px,22vh);max-width:78vw;margin:6px auto 4px}.aur b{font:bold min(96px,17vh)/1 "Trebuchet MS",Verdana,sans-serif}
@@ -94,6 +101,9 @@
 const BOL={
 "Yeh sab bol sakte ho":["یہ سب بول سکتے ہو","You can say all this"],
 "Band karo":["بند کرو","Close"],
+"Taala lagao":["تالا لگاؤ","Lock"],
+"Kholne ke liye 3 second dabaye rakhein":["کھولنے کے لیے 3 سیکنڈ دبائے رکھیں","Press and hold for 3 seconds to unlock"],
+"Seekho mein 🔒 dabao to bacha kuch band nahi kar sakta. Kholne ke liye 3 second dabaye rakhein":["سیکھو میں 🔒 دباؤ تو بچہ کچھ بند نہیں کر سکتا۔ کھولنے کے لیے 3 سیکنڈ دبائے رکھیں","In Learn, tap 🔒 so your child cannot close anything. Press and hold for 3 seconds to unlock"],
 "Doosra hissa chuno":["دوسرا حصہ چنو","Choose another topic"],
 "woh apna naam bolega. 🐾 Naye dabao to doosre jaanwar aayenge":["وہ اپنا نام بولے گا۔ 🐾 نئے دباؤ تو دوسرے جانور آئیں گے","it says its name. 🐾 Tap New for other animals"],
 "woh apna naam bolegi. 🐾 Naye dabao to doosri machhliyan aayengi":["وہ اپنا نام بولے گی۔ 🐾 نئے دباؤ تو دوسری مچھلیاں آئیں گی","it says its name. 🐾 Tap New for other fish"],
@@ -699,10 +709,11 @@ L.addEventListener('pointerdown',e=>{const b=document.createElement('span');b.cl
 <div id="colors" hidden></div>
 <div id="quiz" hidden><span id="q"></span><div id="ans"></div></div>
 <div id="heard" hidden></div>
-<div id="learn" hidden><button id="lx" aria-label="Band karo">✖</button><button id="lh" aria-label="Doosra hissa chuno"><svg viewBox="0 0 24 24" width="22" height="22" fill="#23324a"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg></button><button id="lp" aria-label="Phir se suno"></button><div id="lw"></div><div id="ls"></div><div id="lnav"><button id="lb" aria-label="Previous"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#23324a" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4M11 5l-7 7 7 7"/></svg></button><span id="lc"></span><button id="ln" aria-label="Next"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#23324a" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M13 5l7 7-7 7"/></svg></button></div></div>
+<div id="learn" hidden><button id="lx" aria-label="Band karo">✖</button><button id="lh" aria-label="Doosra hissa chuno"><svg viewBox="0 0 24 24" width="22" height="22" fill="#23324a"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg></button><button id="ll" aria-label="Taala lagao">🔓</button><button id="lp" aria-label="Phir se suno"></button><div id="lw"></div><div id="ls"></div><div id="lnav"><button id="lb" aria-label="Previous"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#23324a" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4M11 5l-7 7 7 7"/></svg></button><span id="lc"></span><button id="ln" aria-label="Next"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#23324a" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M13 5l7 7-7 7"/></svg></button></div></div>
 <div id="parda"></div>
 <form id="naam" hidden autocomplete="off"><div><b>👋 Bachay ka naam?</b><small>Marzi ho to likhein. Naam sirf isi phone mein rehta hai.</small><input id="naamI" maxlength="14" placeholder="Naam" aria-label="Bachay ka naam" autocapitalize="words" enterkeyhint="go"><button>▶ Khelo</button><button type="button" id="naamX">Naam ke baghair khelo</button></div></form>
 <div id="help" hidden><b>🎤 Yeh sab bol sakte ho</b>
+<p>Seekho mein 🔒 dabao to bacha kuch band nahi kar sakta. Kholne ke liye 3 second dabaye rakhein</p>
 <p data-v="road">🚗 <b>Gaariyan:</b> teen bus lao · laal gaari lao · bus ko neela karo · police ruko · truck tez · bus bari karo · truck hatao · horn · ulta chalo</p>
 <p data-v="road">🎮 <b>Khel:</b> race · ginti · car wash · petrol · train · laal batti · party · naya khel</p>
 <p data-v="jungle">🐘 <b>Jaanwar dabao:</b> woh apna naam bolega. 🐾 Naye dabao to doosre jaanwar aayenge</p>
@@ -718,6 +729,7 @@ L.addEventListener('pointerdown',e=>{const b=document.createElement('span');b.cl
 <p data-v="sea">🌴 <b>Jagah badlo:</b> sarak dikhao · jungle dikhao</p>
 <p data-v="road">Do kaam ek saath: "bus lao aur barish karo"</p><p data-v="jungle">Do kaam ek saath: "lion lao aur barish karo"</p><p data-v="sea">Do kaam ek saath: "shark lao aur raat karo"</p></div>
 <div id="views" hidden></div>
+<div id="taala" hidden><button id="tb" aria-label="Kholne ke liye 3 second dabaye rakhein"><i>🔒</i></button><p id="tp" hidden>Kholne ke liye 3 second dabaye rakhein</p></div>
 <div id="hisse" hidden><div><button id="hx" aria-label="Band karo">✖</button><h2>🗣️ Kya seekhein?</h2><div id="hg"></div></div></div>
 <div id="set" hidden><div><button id="setX" aria-label="Band karo">✖</button><h2>⚙️ Settings</h2><p>👦 Bachay ka naam</p><span><button id="naamB">Naam likho ya badlo</button></span>
 <p>🔊 Awaaz</p><span data-s="awaaz"><button value="1">On</button><button value="0">Off</button></span>
@@ -1881,7 +1893,8 @@ function jaagte(){
   navigator.wakeLock.request('screen').then(l=>{if(jaag!==me)return l.release();me.l=l;l.onrelease=()=>{if(jaag===me)jaag=null}}).catch(()=>{if(jaag===me)jaag=null});
 }
 function soneDo(){clearTimeout(jaagT);const me=jaag;jaag=null;if(me&&me.l)me.l.release()}
-const aglaSec=()=>{let v;try{v=localStorage.lwAgla}catch(_){}return v===undefined?8:+v}; // Settings: agli cheez kitne second baad, 0 = khud nahi
+const aglaSec=()=>{let v;try{v=localStorage.lwAgla}catch(_){}return v===undefined?8:+v},taalaSec=()=>aglaSec()||(band?8:0); // taale mein "khud nahi" ho to bhi khud chalta hai
+// Settings: agli cheez kitne second baad, 0 = khud nahi
 const SEEKHO_MIC=false; // abhi Seekho mein mic band hai: lafz do dafa bolta hai, phir agli cheez. true karein to mic wapas
 const tasveer=k=>JAANWAR[k]||PHOTO[{car:'gaari',bus:'bus',train:'engine'}[k]];
 function learnShow(){
@@ -1895,14 +1908,14 @@ function learnAsk(){
   if(ear&&ear.on){me.t=setTimeout(learnAsk,1200);return} // bacha bol raha hai, beech mein na bolo
   speak([[['بولو','बोलो'],.85],...w.map(x=>[x,.65])],()=>{if(learn!==me||me.busy)return;clearTimeout(me.t);me.pucha=performance.now();
     if(SEEKHO_MIC)return me.t=setTimeout(me.rep++<1?learnAsk:learnSkip,me.rep<2?8000:11000);
-    const S=aglaSec()*1e3,g=me.pucha-me.shown;if(!S)return; // aadhe waqt par dobara bolta hai, poore par agli cheez
+    const S=taalaSec()*1e3,g=me.pucha-me.shown;if(!S)return; // aadhe waqt par dobara bolta hai, poore par agli cheez
     if(me.rep++<1&&S>=8e3)me.t=setTimeout(learnAsk,Math.max(800,S/2-g));else me.t=setTimeout(learnSkip,Math.max(1000,S-g))}); // doosri dafa ke baad zyada waqt
 }
 // khamoshi: button ke baghair agla lafz. 4 lafz tak koi na bole to ruk kar sunta rehta hai
 // mic ke baghair 30 cheezon ke baad ruk jata hai, tasveer ya teer dabane par phir chalta hai
 function learnSkip(){
   const me=learn;if(!me||me.busy)return;if(ear&&ear.on||performance.now()-midAt<2500){me.t=setTimeout(learnSkip,1500);return}
-  if(++me.quiet>=(SEEKHO_MIC?4:30))return;me.i++;learnShow();
+  if(++me.quiet>=(SEEKHO_MIC?4:30)&&!band)return;me.i++;learnShow();
 }
 function isWord(alts,key=learn.key){const x=AUR[key];if(x)return alts.some(a=>{const ws=clean(a).split(' ');return ws.some(w=>x[3].includes(w))||key[0]=='n'&&NUMS[key.slice(1)-1]&&hit(ws,NUMS[key.slice(1)-1])>=0})||!!x[4]&&isWord(alts,x[4]);const b=BABY.filter(k=>k[0]==key);return alts.some(a=>{const ws=clean(a).split(' ');return lexeme(a)==key||(key=='car'&&lexeme(a)=='any')||b.some(k=>hit(ws,k[1])>=0)||ws.some(x=>x.length>1&&near(x,key,.5))})}
 function learnHeard(alts){
@@ -1917,7 +1930,7 @@ function learnHeard(alts){
     speak([[pick(PRAISE),.95],...w.map(x=>[x,.7])],()=>{if(learn===me){me.i++;me.t=setTimeout(learnShow,1300)}});
   }else{say('Shabash! '+nm+'!');speak([[['واہ!','वाह!'],.9],...w.map(x=>[x,.55])],()=>{if(learn===me&&!me.busy){me.pucha=performance.now();me.t=setTimeout(learnAsk,7000)}})}
 }
-function learnEnd(){if(!learn)return;clearTimeout(learn.t);learn=null;soneDo();$('bar').inert=false;$('learn').hidden=true;$('learnB').classList.remove('on');speak([[PRAISE[0],.9]])}
+function learnEnd(){if(!learn)return;taalaKholo();clearTimeout(learn.t);learn=null;soneDo();$('bar').inert=false;$('learn').hidden=true;$('learnB').classList.remove('on');speak([[PRAISE[0],.9]])}
 $('learnB').onclick=()=>{
   if(learn)return learnEnd();if(!$('hisse').hidden)return $('hisse').hidden=true;if(quiz)return;hisseDikhao()};
 function hisseDikhao(){
@@ -1940,6 +1953,36 @@ async function micAsk(){
 setInterval(()=>{if(learn){$('learn').classList.toggle('turn',micOn&&!talking&&!learn.busy);$('learn').classList.toggle('nomic',SEEKHO_MIC&&!micOn)}},100);
 $('lp').onclick=()=>{if(learn&&!learn.busy){learn.quiet=learn.rep=0;learn.shown=performance.now();learnAsk()}};
 const learnGo=d=>{if(!learn)return;const L=learn.list,n=L.length;learn.i=(L.indexOf(learn.key)+d+n)%n;learn.quiet=0;learnShow()};
+// ---- Taala: bacha galti se kuch band na kare aur Seekho khud chalta rahe. Lagana aik tap, kholna 3 second dabaye rakhna
+let band=false,dabaT,tpT;
+function taalaLagao(){
+  if(!learn||band)return;band=true;$('taala').hidden=false;$('learn').classList.add('band');taalaBatao();if(document.activeElement)document.activeElement.blur();
+  learn.quiet=0;learn.rep=0;learn.shown=performance.now();learnAsk(); // ruka hua ho to phir chal paray
+  try{if(!(history.state&&history.state.taala))history.pushState({taala:1},'')}catch(_){}
+  const h=document.documentElement;if(!window.Capacitor&&h.requestFullscreen&&!document.fullscreenElement)h.requestFullscreen().then(()=>{if(band)poori=true;else document.exitFullscreen()}).catch(()=>{});
+}
+let poori=false;
+function taalaKholo(){
+  if(!band)return;band=false;chhoro();$('taala').hidden=true;$('learn').classList.remove('band');
+  if(poori&&document.fullscreenElement)document.exitFullscreen().catch(()=>{});poori=false;
+  try{if(history.state&&history.state.taala)history.back()}catch(_){}
+}
+function taalaBatao(){$('tp').hidden=false;clearTimeout(tpT);tpT=setTimeout(()=>$('tp').hidden=true,3000)}
+function chhoro(){clearInterval(dabaT);dabaT=0;$('tb').style.removeProperty('--bhara')}
+function dabao(){
+  if(!band||dabaT)return;const at=performance.now();taalaBatao();
+  dabaT=setInterval(()=>{const k=(performance.now()-at)/3000;$('tb').style.setProperty('--bhara',Math.min(100,k*100)+'%');if(k>=1)taalaKholo()},50);
+}
+$('ll').onclick=taalaLagao;
+$('tb').addEventListener('pointerdown',e=>{if(e.button)return;try{$('tb').setPointerCapture(e.pointerId)}catch(_){}dabao()});
+for(const n of ['pointerup','pointercancel','lostpointercapture'])$('tb').addEventListener(n,chhoro);
+$('tb').addEventListener('pointermove',e=>{const r=$('tb').getBoundingClientRect();if(e.clientX<r.left-15||e.clientX>r.right+15||e.clientY<r.top-15||e.clientY>r.bottom+15)chhoro()});
+addEventListener('contextmenu',e=>{if(band)e.preventDefault()});
+$('taala').addEventListener('touchstart',e=>e.preventDefault(),{passive:false}); // do unglion se zoom bhi nahi
+// keyboard: sirf Tab, aur taale par Enter ya Space dabaye rakhna
+addEventListener('keydown',e=>{if(!band||e.key=='Tab')return;e.preventDefault();e.stopPropagation();if(e.target==$('tb')&&(e.key=='Enter'||e.key==' '))dabao()},true);
+addEventListener('keyup',e=>{if(band){e.preventDefault();chhoro()}},true);
+addEventListener('popstate',()=>{if(band)history.pushState({taala:1},'')}); // phone ka back button
 $('ln').onclick=()=>learnGo(1);$('lb').onclick=()=>learnGo(-1);$('lx').onclick=learnEnd;
 document.querySelectorAll('[data-add]').forEach(b=>b.addEventListener('click',()=>utter(b.dataset.add)));
 ['train','rain','race','night'].forEach(id=>$(id).addEventListener('click',e=>{if(e.isTrusted)utter(id=='night'?(isNight?'night':'day'):id)}));
@@ -1967,7 +2010,8 @@ function khelBand(){if(learn)learnEnd();if(micOn)micOff();$('set').hidden=$('hel
 setInterval(()=>{const w=+yaad('Waqt')||0;if(!w||document.hidden||!$('bas').hidden)return;if(++khela>=w*60)khelBand()},1000);
 $('bas').onsubmit=e=>{e.preventDefault();if(+$('basI').value==basA){khela=0;$('basI').blur();$('bas').hidden=true}else $('basI').value=''};
 // khel saamne na ho to mic aur awaaz band
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)return;if(learn)learnEnd();if(micOn)micOff();spkId++;talking=false;clearTimeout(talkT);if(playing)playing.pause()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(learn&&band)learnShow();return}chhoro();if(learn){if(band){clearTimeout(learn.t);soneDo()}else learnEnd()} // taala laga ho to wapas aane par wahin se chalta hai
+  if(micOn)micOff();spkId++;talking=false;clearTimeout(talkT);if(playing)playing.pause()});
 // Yeh kaan sirf awaaz ki unchai dekhta hai, kuch record ya bhejta nahi. Phone par mic aik waqt mein aik hi jagah chalta hai, wahan sirf Google wala.
 const PHONE=/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent)||(/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1);
 let ear=null,resN=0,midAt=0,recLive=false;
